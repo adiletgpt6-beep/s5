@@ -11,6 +11,7 @@ import { greeting, readGuest } from "./guest";
 import * as admin from "./admin";
 import * as cat from "./cat";
 import * as film from "./film";
+import * as depth from "./depth";
 import * as leaves from "./leaves";
 import * as music from "./music";
 import * as rsvp from "./rsvp";
@@ -139,7 +140,7 @@ function open() {
     [2.8, () => { leaves.fountain(sx, sy, 0.6); for (let i = 0; i < 3; i++) leaves.sparks(view.w * (0.2 + i * 0.3), sy + (i - 1) * 60, 14, 4); }],
     [3.7, () => { butterflies(view.w * 0.5, view.big * 0.42); leaves.sparks(view.w * 0.5, view.big * 0.42, level === "light" ? 14 : 46, 8); }],
   ]; film.mount(); void film.load(level);
-  $$<HTMLImageElement>("img[data-src]").forEach((i) => { i.src = level === "light" ? i.dataset.src!.replace(/(day|dusk|night|map)\.webp$/, "$1-s.webp") : i.dataset.src!; });
+  $$<HTMLImageElement>("img[data-src]").forEach((i) => { i.src = level === "light" ? i.dataset.src!.replace(/(day|dusk|night|map|(?:wide|near)-(?:back|pair)|wide-(?:back|pair)-dusk)\.webp$/, "$1-s.webp") : i.dataset.src!; });
   let gone = false, watch = 0;
   const inside = (fast: boolean) => {
     if (gone) return; gone = true; clearInterval(watch);
@@ -169,7 +170,7 @@ function open() {
 function reveal() {
   stage = "open"; document.documentElement.classList.remove("locked"); document.documentElement.classList.add("opened"); scrollTo(0, 0);
   $("#app").inert = false;
-  tree.mount(level); scenes.mount(); film.enter(); cat.mount(); leaves.awake(true); measure();
+  tree.mount(level); scenes.mount(); film.enter(); void depth.mount(level); cat.mount(); leaves.awake(true); measure();
   $("#hero").classList.add("in"); $("#hero h1").focus({ preventScroll: true });
 }
 

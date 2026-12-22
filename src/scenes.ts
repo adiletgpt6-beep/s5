@@ -41,16 +41,16 @@ function hero() {
   const words = $("#hero .words"), day = $("#hero .when"), cue = $("#hero .cue");
   track("#hero", (u) => {
     if (view.still) return;
-    const go = span(u, 0.12, 0.95);
+    const go = span(u, 0.02, 0.42);
     // Имена уносит ветром: буквы разлетаются вслед за листьями.
     $$("b", words).forEach((b, i) => {
       const q = clamp(go * 1.7 - (i % 7) * 0.1);
       b.style.transform = q ? `translate(${-q * q * (60 + (i % 5) * 45)}px,${-q * (30 + (i % 3) * 50)}px) rotate(${-q * (40 + (i % 4) * 30)}deg)` : "";
       b.style.opacity = String(1 - q);
     });
-    $(".kicker", words).style.opacity = String(1 - go * 2);
+    $(".kicker", words).style.opacity = $("em", words).style.opacity = String(1 - go * 2);
     day.style.transform = `translateY(${go * 60}px)`; day.style.opacity = String(1 - go * 1.6);
-    cue.style.opacity = String(1 - span(u, 0, 0.12));
+    cue.style.opacity = String(1 - span(u, 0, 0.06));
   });
 }
 function letter() {

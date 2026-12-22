@@ -18,6 +18,7 @@ const table = {
     "Yollarımız altın bir sonbaharda birleşti, şimdi aile oluyoruz. Düğünümüzde sizi de aramızda görmekten mutluluk duyarız!",
     "Our paths met one golden autumn, and now we are becoming a family. We would love to share our wedding day with you!",
   ],
+  golden: ["Биздин алтын күзүбүз", "Наша золотая осень", "Біздің алтын күзіміз", "Bizning oltin kuzimiz", "Bizim altın sonbaharımız", "Our golden autumn"],
   guide: [
     "Мындан ары жолду мен көрсөтөм", "Дальше вас поведу я", "Әрі қарай жолды мен көрсетемін",
     "Bundan buyog‘iga yo‘lni men ko‘rsataman", "Buradan sonra size ben yol göstereceğim", "I’ll show you the way from here",
