@@ -1,5 +1,5 @@
-"""S2: production-деплой dist/ в проект Vercel wedding-s2.
-Запуск: python3 scripts/vercel-deploy-sha.py wedding-s2 dist --expect "S2 · Үйлөнүү тоюна чакыруу"
+"""S5: production-деплой dist/ в проект Vercel sakinah-s5.
+Запуск: python3 scripts/vercel-deploy-sha.py sakinah-s5 dist --expect "S5 · Үйлөнүү тоюна чакыруу"
 
 Обёртка над vercel-production-deploy.py: файлы загружаются заранее через POST /v2/files
 (по SHA1), в деплой передаются ссылки {file, sha, size} — обходит лимит 10 МБ тела запроса.

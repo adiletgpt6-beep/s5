@@ -101,7 +101,7 @@ function open() {
   const box = $("#cover"), v = $<HTMLVideoElement>("#cover video");
   box.classList.add("going");
   leaves.setup(level); start(); film.mount(); void film.load(level);
-  $$<HTMLImageElement>("img[data-src]").forEach((i) => { i.src = i.dataset.src!; });
+  $$<HTMLImageElement>("img[data-src]").forEach((i) => { i.src = level === "light" ? i.dataset.src!.replace(/(day|dusk|night|map)\.webp$/, "$1-s.webp") : i.dataset.src!; });
   let gone = false, watch = 0;
   const inside = (fast: boolean) => {
     if (gone) return; gone = true; clearInterval(watch);

@@ -7,11 +7,11 @@ const ROAD = points as [number, number][], MW = 900, MH = 1200;
 
 /** Долина за страницами: камера идёт вдоль неё, а день становится ночью. */
 function world() {
-  const cam = $("#world .cam"), dusk = $("#world .dusk"), dark = $("#world .night"), veil = $("#world .veil"), lamps = $("#world .lamps");
+  const cam = $("#world .cam"), dusk = $("#world .dusk"), dark = $("#world .night"), veil = $("#world .veil");
   // [сцена, экран, сдвиг x (−1…1), масштаб, время суток 0…2, вуаль]
   const keys: [string, number, number, number, number, number][] = [
-    ["wreath", -0.5, 0.9, 1.25, 0, 0], ["wreath", 1.6, 0.7, 1.08, 0.05, 0.05], ["plan", 0.6, 1, 1.3, 0.3, 0.2], ["plan", 2.4, 0.75, 1.5, 0.6, 0.3],
-    ["road", 0.4, 0, 1.55, 0.85, 0.5], ["road", 2.6, 0.7, 1.35, 1, 0.3], ["tree", 0.5, 0, 1.1, 1.2, 0.2], ["tree", 4.3, 0, 1.1, 1.75, 0.2], ["rsvp", -0.5, 0.95, 1.18, 2, 0], ["rsvp", 0.6, 0.6, 1.05, 2, 0.1],
+    ["wreath", -0.5, 0.95, 1.3, 0, 0], ["wreath", 1.6, 0.2, 1.05, 0, 0], ["plan", 0.6, -0.9, 1.25, 0, 0.1], ["plan", 2.4, -0.2, 1.5, 0, 0.2],
+    ["road", 0.4, 0.4, 1.6, 0, 0.4], ["road", 2.45, 0.2, 1.3, 0, 0.4], ["road", 2.75, 0.5, 1.35, 1, 0], ["road", 3.7, 0.3, 1.05, 1, 0], ["tree", 0.5, 0, 1.1, 1, 0.2], ["tree", 4.3, 0, 1.1, 1.75, 0.2], ["rsvp", -0.5, 0.9, 1.14, 2, 0], ["rsvp", 0.6, 0.7, 1.04, 2, 0],
   ];
   let tilt = 0, tx = 0;
   addEventListener("deviceorientation", (e) => { if (e.gamma !== null) tilt = clamp(e.gamma / 30, -1, 1); });
@@ -20,10 +20,10 @@ function world() {
     let i = -1; keys.forEach((k, j) => { if (passed(k[0]) >= k[1]) i = j; });
     const a = keys[Math.max(0, i)], b = keys[Math.min(keys.length - 1, i + 1)], from = passed(a[0]) - a[1], to = passed(b[0]) - b[1], t = i < 0 || a === b ? 0 : from / Math.max(0.01, from - to);
     const x = mix(a[2], b[2], t) + tx * 0.12, z = mix(a[3], b[3], t), day = mix(a[4], b[4], t);
-    const width = view.big * 1.04 * 0.6 * z, room = Math.max(0, (width - view.w) / 2);
+    const width = view.big * 1.04 * (941 / 1672) * z, room = Math.max(0, (width - view.w) / 2);
     cam.style.transform = `translate3d(${(-clamp(x, -1, 1) * room).toFixed(1)}px,0,0) scale(${z.toFixed(4)})`;
     dusk.style.opacity = String(clamp(day)); dark.style.opacity = String(clamp(day - 1));
-    veil.style.opacity = String(mix(a[5], b[5], t)); lamps.style.opacity = String(span(day, 1.6, 2));
+    veil.style.opacity = String(mix(a[5], b[5], t));
     night(span(day, 1.35, 1.9));
   });
 }
@@ -102,7 +102,7 @@ function road() {
   // Следы лапок ложатся слева и справа от линии пути.
   const steps: SVGGElement[] = [];
   let d = 0;
-  for (let i = 1; i < ROAD.length - 6; i++) {
+  for (let i = 1; i < ROAD.length - 3; i++) {
     const [x0, y0] = ROAD[i - 1], [x, y] = ROAD[i]; d += Math.hypot(x - x0, y - y0); if (d < 38) continue; d = 0;
     const a = Math.atan2(y - y0, x - x0), side = steps.length % 2 ? 13 : -13, g = document.createElementNS("http://www.w3.org/2000/svg", "g");
     g.setAttribute("transform", `translate(${x - Math.sin(a) * side} ${y + Math.cos(a) * side}) rotate(${(a * 180) / Math.PI + 90}) scale(1.25)`);
@@ -111,17 +111,19 @@ function road() {
   }
   let arrived = false;
   track("#road", (u, end) => {
-    const p = view.still ? 1 : span((u - 0.55) / (end - 2.05), 0, 1) * 0.35 + clamp((u - 0.55) / (end - 2.05)) * 0.65;
+    const p = view.still ? 1 : span((u - 0.55) / 1.85, 0, 1) * 0.35 + clamp((u - 0.55) / 1.85) * 0.65;
     if (!view.still) {
       const come = clamp((u + 0.45) / 0.9), go = clamp((u - end + 1.05) / 0.8), q = 1 - land(come);
-      // Карта поднимается с земли и ложится перед гостем.
-      map.style.transform = `perspective(1100px) translate3d(0,${(q * 70 - go * go * 110).toFixed(1)}%,0) rotateX(${((1 - come) * 74 + 7).toFixed(2)}deg) rotateZ(${(q * -16 + go * 7).toFixed(2)}deg) scale(${(1 - q * 0.3).toFixed(3)})`;
-      map.style.visibility = come && go < 1 ? "visible" : "hidden";
-      head.style.opacity = String(span(u, -0.25, 0.15) * (1 - span(u, end - 1.2, end - 0.9)));
-      const c = clamp((u - end + 1.62) / 0.35);
+      // Карта поднимается с земли, а когда кошка дошла, камера влетает в двери зала — там накрыт стол.
+      const fly = clamp((u - 2.45) / 0.6), zoom = 1 + fly * fly * 7;
+      map.style.transform = `perspective(1100px) translate3d(0,${(q * 70).toFixed(1)}%,0) rotateX(${(((1 - come) * 74 + 7) * (1 - span(fly, 0, 0.3))).toFixed(2)}deg) rotateZ(${(q * -16).toFixed(2)}deg) scale(${((1 - q * 0.3) * zoom).toFixed(3)})`;
+      map.style.transformOrigin = `47.5% ${88.5 + 1.5 * (1 - fly)}%`; map.style.opacity = String(1 - span(fly, 0.55, 1));
+      map.style.visibility = come && fly < 1 ? "visible" : "hidden";
+      head.style.opacity = String(span(u, -0.25, 0.15) * (1 - span(u, 2.4, 2.65)));
+      const c = clamp((u - 3.0) / 0.35);
       card.style.transform = `translate3d(0,${((1 - land(c)) * 140 - go * go * 60).toFixed(1)}%,0) rotate(${(1 - c) * 8 - 1}deg)`; card.style.visibility = c ? "visible" : "hidden"; card.style.opacity = String(1 - go);
     }
-    const last = ROAD.length - 9, f = p * last, i = Math.floor(f), t = f - i, [x, y] = ROAD[Math.min(i, last)], [nx, ny] = ROAD[Math.min(i + 1, last)];
+    const last = ROAD.length - 1, f = p * last, i = Math.floor(f), t = f - i, [x, y] = ROAD[Math.min(i, last)], [nx, ny] = ROAD[Math.min(i + 1, last)];
     walker.style.left = (mix(x, nx, t) / MW) * 100 + "%"; walker.style.top = (mix(y, ny, t) / MH) * 100 + "%";
     steps.forEach((s) => { s.style.opacity = +s.dataset.i! < i - 1 ? "1" : "0"; });
     glow.style.opacity = String(span(p, 0.93, 1));

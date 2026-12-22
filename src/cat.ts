@@ -13,7 +13,7 @@ type Stop = [string, number, number, number, number];
 const route: Stop[] = [
   ["wreath", 0.1, 0.3, 0.97, 44], ["wreath", 1.2, 0.72, 0.97, 38], ["wreath", 1.9, 0.8, 0.98, 34],
   ["plan", 0.4, 0.84, 0.985, 27], ["plan", 1.9, 0.16, 0.985, 27], ["plan", 2.5, 0.3, 0.98, 30],
-  ["road", 0.15, 0.5, 0.9, 30], ["road", 2.6, 0.5, 0.94, 30],
+  ["road", 0.15, 0.5, 0.9, 30], ["road", 3.7, 0.5, 0.94, 30],
   ["tree", 0.1, 0.22, 0.672, 25], ["tree", 1.8, 0.24, 0.668, 22], ["tree", 3.4, 0.76, 0.672, 22], ["tree", 3.9, 0.76, 0.672, 23],
 ];
 export function mount() {
@@ -49,12 +49,12 @@ function goal() {
   else { const a = route[i], b = route[i + 1], gap = a[0] === b[0] ? b[1] - a[1] : (passed(a[0]) - a[1]) - (passed(b[0]) - b[1]), u = span((passed(a[0]) - a[1]) / gap, 0, 1), A = at(a), B = at(b); g = { x: mix(A.x, B.x, u), y: mix(A.y, B.y, u), s: mix(A.s, B.s, u) }; }
   let show = film.on;
   // На карте кошка идёт по нарисованной тропинке, у анкеты — по краю письма.
-  const r = passed("road"), on = span(r, 0.35, 0.62) * (1 - span(r, 2.45, 2.75));
+  const r = passed("road"), on = span(r, 0.35, 0.62) * (1 - span(r, 2.45, 2.6));
   if (on) { const m = $("#walker").getBoundingClientRect(), left = $("#cat-layer").getBoundingClientRect().left; g = { x: mix(g.x, m.left - left, on), y: mix(g.y, m.top, on), s: mix(g.s, m.width || view.rem * 15, on) }; }
   // Дошла до зала — вошла внутрь и выглянула уже с карточки адреса.
-  if (r > 1.9 && r < 3.6) {
-    show *= 1 - span(r, 2.02, 2.12) * (1 - span(r, 2.52, 2.66));
-    const c = span(r, 2.2, 2.4) * (1 - span(r, 3.0, 3.5));
+  if (r > 1.9 && r < 4.45) {
+    show *= 1 - span(r, 2.3, 2.4) * (1 - span(r, 3.3, 3.45));
+    const c = span(r, 2.6, 2.9) * (1 - span(r, 3.8, 4.3));
     if (c) { const m = $("#road .place").getBoundingClientRect(), left = $("#cat-layer").getBoundingClientRect().left; g = { x: mix(g.x, m.left - left + m.width * 0.86, c), y: mix(g.y, m.top + 3, c), s: mix(g.s, view.rem * 21, c) }; }
   }
   const night = $("#perch").getBoundingClientRect(), q = span(night.top, vh * 1.35, vh * 0.8);
