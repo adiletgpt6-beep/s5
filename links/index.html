@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" /><meta name="robots" content="noindex" /><title>S5 · Ссылки для гостей</title><link rel="icon" href="/media/seal.webp" /></head>
+<body><main>
+  <h1>Ссылки для гостей</h1>
+  <p>Имя попадёт на конверт и в письмо внутри приглашения.</p>
+  <fieldset><legend>Язык приглашения</legend><div id="langs" role="radiogroup" aria-label="Язык приглашения"></div></fieldset>
+  <label for="guest">Имя гостя или семьи</label>
+  <input id="guest" maxlength="80" autocomplete="off" placeholder="Семья Асановых" />
+  <p id="error" role="alert"></p>
+  <fieldset><legend>Качество видео</legend>
+    <label class="opt"><input type="radio" name="mode" value="auto" checked /> Подбирается под телефон и интернет</label>
+    <label class="opt"><input type="radio" name="mode" value="manual" /> Гость выбирает сам</label></fieldset>
+  <section><h2>Личная ссылка</h2><p id="greet"></p><output id="url"></output><div class="row"><button type="button" data-copy="url">Скопировать</button><a id="open" target="_blank" rel="noopener">Открыть</a></div></section>
+  <section><h2>Общая ссылка на сайт</h2><output id="site"></output><div class="row"><button type="button" data-copy="site">Скопировать</button><a id="open-site" target="_blank" rel="noopener">Открыть</a></div></section>
+  <p id="status" role="status"></p>
+</main><script type="module" src="/src/links.ts"></script></body></html>

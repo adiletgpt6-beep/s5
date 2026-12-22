@@ -1,0 +1,24 @@
+{
+  "name": "s5-invitation",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "build": "vite build",
+    "check": "npm run typecheck && npm test && npm run build",
+    "preview": "vite preview --port 4173",
+    "e2e": "node scripts/e2e.cjs"
+  },
+  "devDependencies": {
+    "typescript": "^7.1.2",
+    "vite": "^8.4.5",
+    "vitest": "^5.1.2"
+  },
+  "dependencies": {
+    "@fontsource/alegreya": "^5.3.1",
+    "@fontsource/marck-script": "^5.3.1",
+    "@fontsource/yeseva-one": "^5.3.1"
+  }
+}

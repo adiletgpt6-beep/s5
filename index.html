@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="ky">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="robots" content="noindex" />
+<meta name="theme-color" content="#3b1512" />
+<title>S5 · Үйлөнүү тоюна чакыруу</title>
+<link rel="preload" as="image" href="/media/cover.webp" />
+<link rel="preload" as="image" href="/media/leaves.webp" />
+<link rel="icon" href="/media/seal.webp" />
+</head>
+<body>
+<div id="probe" aria-hidden="true"></div><div id="probe-big" aria-hidden="true"></div>
+<div id="app" class="col" inert>
+  <div id="world" class="layer" aria-hidden="true">
+    <div class="cam"><img data-src="/media/day.webp" alt="" /><img class="dusk" data-src="/media/dusk.webp" alt="" /><img class="night" data-src="/media/night.webp" alt="" /></div>
+    <div class="veil"></div>
+    <div class="lamps"><i></i><i></i><i></i><i></i><i></i></div>
+  </div>
+  <div id="film" class="layer" aria-hidden="true">
+    <img class="on" data-src="/media/still1.webp" alt="" /><img data-src="/media/still2.webp" alt="" /><img data-src="/media/still3.webp" alt="" /><img data-src="/media/still4.webp" alt="" />
+    <video muted playsinline preload="auto" disablepictureinpicture></video><canvas></canvas>
+  </div>
+  <main>
+    <section id="hero"><div class="stage">
+      <div class="words"><p class="kicker" data-t="title"></p><h1 tabindex="-1"><span data-name="0"></span><em>&amp;</em><span data-name="1"></span></h1></div>
+      <div class="when"><strong data-short></strong><span data-weekday></span><div class="cue"><span data-t="scroll"></span><i></i></div></div>
+    </div></section>
+
+    <section id="letter"><div class="stage"><article class="paper"><div class="sheet-in"><h2 data-greet></h2><p id="invite"></p><p class="sig" data-names></p></div></article></div></section>
+
+    <section id="meet"><div class="stage"><p class="say" data-t="guide"></p></div></section>
+
+    <section id="wreath"><div class="stage"><div class="hang"><div class="swing">
+      <i class="ribbon"></i><i class="ribbon"></i>
+      <div class="round"><img class="ring" data-src="/media/wreath.webp" alt="" />
+        <div class="time"><h2 data-t="left"></h2><strong data-n="0">0</strong><small data-unit="0"></small>
+          <div class="hms"><span><b data-n="1">00</b><small data-unit="1"></small></span><span><b data-n="2">00</b><small data-unit="2"></small></span><span><b data-n="3">00</b><small data-unit="3"></small></span></div></div></div>
+      <div class="tag"><i></i><a target="_blank" rel="noopener"><b data-date></b><span data-t="save"></span></a></div>
+    </div></div></div></section>
+
+    <section id="plan"><div class="stage"><div class="roll"><i class="twig"></i><div class="sheet"><div class="inner"><h2 data-t="plan"></h2><ol></ol></div></div><i class="twig"></i></div></div></section>
+
+    <section id="road"><div class="stage">
+      <h2 class="head" data-t="way"></h2>
+      <div class="map"><img data-src="/media/map.webp" alt="" /><svg class="prints" viewBox="0 0 900 1200" aria-hidden="true"></svg><i class="arrive"></i><i id="walker"></i></div>
+      <article class="place"><small data-t="hall"></small><h3 data-venue></h3><p data-t="address"></p><a class="btn" id="map-link" target="_blank" rel="noopener"><img src="/media/2gis.webp" alt="2ГИС" width="24" height="24" /><span data-t="map"></span></a></article>
+    </div></section>
+
+    <section id="tree"><div class="stage">
+      <div class="dusk-sky"></div><div class="halo"></div><canvas class="ground" aria-hidden="true"></canvas><canvas aria-hidden="true"></canvas>
+      <p class="carved" data-names></p>
+      <h2 class="top" data-t="story"></h2><p class="hint" data-t="grow"></p>
+      <div class="cards"><article class="leafcard"><i></i><h3></h3><p></p></article><article class="leafcard"><i></i><h3></h3><p></p></article><article class="leafcard"><i></i><h3></h3><p></p></article><article class="leafcard"><i></i><h3></h3><p></p></article></div>
+    </div></section>
+
+    <section id="rsvp">
+      <div class="moon" aria-hidden="true"></div>
+      <article id="letter-card"><i id="perch"></i>
+        <h2 data-t="rsvp"></h2>
+        <form id="form" novalidate>
+          <p id="lead"></p>
+          <label class="field"><span data-t="name"></span><input id="guest-name" maxlength="120" autocomplete="name" required /></label>
+          <div class="picks" role="radiogroup" data-aria="rsvp"><button type="button" role="radio" data-pick="yes"><i>♥</i><span data-t="yes"></span></button><button type="button" role="radio" data-pick="no"><i>♥</i><span data-t="no"></span></button></div>
+          <div id="people"><span data-t="count"></span><div><button type="button" id="less" aria-label="−1">−</button><output>1</output><button type="button" id="more" aria-label="+1">+</button></div></div>
+          <label class="field" id="note-field"><span id="note-label"></span><textarea id="note" rows="2" maxlength="500"></textarea></label>
+          <div id="pad-box"><span data-t="sign"></span><canvas id="pad"></canvas><button type="button" id="pad-clear" data-t="clear"></button></div>
+          <button class="btn" id="send" data-t="send"></button>
+          <p id="problem" role="alert"></p>
+        </form>
+        <div id="thanks" hidden><p class="big" data-t="thanks"></p><p id="thanks-text"></p><p id="thanks-answer"></p><button type="button" id="edit" data-t="edit"></button></div>
+        <p id="demo" data-t="demo"></p>
+      </article>
+    </section>
+
+    <section id="finale"><div class="stage"><footer class="bye"><p data-t="love"></p><strong data-names></strong><span data-short></span></footer></div></section>
+  </main>
+  <div id="cat-layer" class="layer"><i id="cat-shadow"></i><div id="cat"><canvas width="290" height="441" aria-hidden="true"></canvas><button type="button" aria-label="Мяу"></button></div></div>
+  <div id="mail" hidden aria-hidden="true"><i class="slip"></i><img class="env" src="/media/envelope.webp" alt="" loading="lazy" /><img class="wax" src="/media/seal.webp" alt="" loading="lazy" /><i class="fly f1"><i></i><i></i></i><i class="fly f2"><i></i><i></i></i><i class="fly f3"><i></i><i></i></i><i class="fly f4"><i></i><i></i></i></div>
+  <div id="fx" class="layer" aria-hidden="true"></div>
+</div>
+
+<div id="cover" class="col">
+  <div class="art"><img src="/media/cover.webp" alt="" fetchpriority="high" /><video muted playsinline preload="none" disablepictureinpicture></video></div>
+  <div class="shade"></div>
+  <div class="flyers" aria-hidden="true"><i class="fly a"><i></i><i></i></i><i class="fly b"><i></i><i></i></i><i class="fly c"><i></i><i></i></i></div>
+  <div class="address"><p class="kicker" data-t="cover"></p><p class="to" data-greet></p></div>
+  <button id="seal" data-aria="tap"><i class="ring"></i><i class="ring"></i><i class="glint"></i></button>
+  <div class="below"><p class="tap" data-t="tap"></p><p class="names" data-names></p><p class="kicker" data-t="title"></p></div>
+  <div id="quality" role="radiogroup" data-aria="quality" hidden><button type="button" role="radio"></button><button type="button" role="radio"></button><button type="button" role="radio"></button></div>
+  <button id="skip" data-t="skip"></button>
+</div>
+<canvas id="leaves" class="col" aria-hidden="true"></canvas>
+<header class="col"><button id="lang" data-aria="language" aria-haspopup="menu" aria-expanded="false"><span id="lang-now">KY</span></button><div id="langs" role="menu" inert></div>
+  <button id="sound" data-aria="music" aria-pressed="false"><i></i><i></i><i></i><i></i></button></header>
+<script type="module" src="/src/main.ts"></script>
+</body>
+</html>
