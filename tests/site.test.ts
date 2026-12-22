@@ -31,5 +31,6 @@ describe("качество", () => {
   it("решает самое слабое звено", () => {
     expect(pick({ memory: 8, cores: 8, measured: 30 })).toBe("high"); expect(pick({ memory: 2, cores: 8, measured: 30 })).toBe("light");
     expect(pick({ memory: 8, cores: 8, net: "3g" })).toBe("medium"); expect(pick({ measured: 0.5 })).toBe("light"); expect(pick({})).toBe("high");
+    expect(pick({ cores: 4 })).toBe("high"); expect(pick({ memory: 8, cores: 4 })).toBe("medium"); expect(pick({ cores: 2 })).toBe("light");
   });
 });

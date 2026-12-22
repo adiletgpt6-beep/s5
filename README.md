@@ -23,6 +23,6 @@ npm run e2e        # проверка в Chromium (нужен Playwright)
 | Анкета и запечатывание письма | `src/rsvp.ts` |
 | Подбор качества | `src/quality.ts` |
 
-Пока `INVITATION_SITE_ID` пуст, анкета работает как образец и ответы никуда не уходят. Код добавляется в `src/config/invitation-site.ts`.
+ID шаблона в общей админке — `s5` (`src/config/invitation-site.ts`). В копии впишите ID её карточки. С пустым ID анкета работает как образец и ничего не отправляет.
 
 Параметры ссылки: `lang`, `guest`, `guest_greet_{ky,ru,kk,uz,tr,en}`, `invitation`, `mode=manual`, `quality=high|medium|light`. Генератор ссылок — `/links`.

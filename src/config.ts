@@ -19,3 +19,6 @@ export const wedding = {
   map: "https://2gis.kg/bishkek/firm/70000001021696566",
   schedule: ["17:00", "17:30", "18:30", "20:00", "21:30"],
 };
+
+/** Временно: кнопка качества видна всем, чтобы проверить три режима. Перед сдачей поставить false — останется только ?mode=manual. */
+export const QUALITY_CHECK: boolean = true;

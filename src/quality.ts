@@ -10,7 +10,8 @@ export type Device = {
 };
 /** Самое слабое звено — телефон или сеть — определяет режим. */
 export function pick(d: Device): Level {
-  const phone: Level = (d.memory ?? 8) <= 2 || (d.cores ?? 8) <= 2 ? "light" : (d.memory ?? 8) <= 4 || (d.cores ?? 8) <= 4 ? "medium" : "high";
+  // iPhone не сообщает память и занижает число ядер, поэтому четыре ядра без данных о памяти — не признак слабости.
+  const phone: Level = (d.memory ?? 8) <= 2 || (d.cores ?? 8) <= 2 ? "light" : (d.memory ?? 8) <= 4 || (d.memory !== undefined && (d.cores ?? 8) <= 4) ? "medium" : "high";
   const speed = d.measured ?? d.downlink ?? 10;
   const net: Level = d.saveData || /2g/.test(d.net ?? "") || speed < 1.2 ? "light" : d.net === "3g" || speed < 5 ? "medium" : "high";
   const i = Math.max(LEVELS.indexOf(phone), LEVELS.indexOf(net), d.calm ? 1 : 0);

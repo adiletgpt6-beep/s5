@@ -23,25 +23,6 @@ function paint() {
 }
 function done() { form().hidden = true; $("#thanks").hidden = false; $("#letter-card h2").hidden = true; paint(); refresh(); }
 
-/** Подпись пальцем золотыми чернилами. Остаётся на письме, в админку уходит только имя текстом. */
-function signature() {
-  const c = $<HTMLCanvasElement>("#pad"), g = c.getContext("2d")!; let x = 0, y = 0, down = false, w = 2.6;
-  const size = () => { const r = c.getBoundingClientRect(); if (r.width && c.width !== Math.round(r.width * 2)) { c.width = Math.round(r.width * 2); c.height = Math.round(r.height * 2); $("#pad-box").classList.remove("used"); } };
-  const at = (e: PointerEvent) => { const r = c.getBoundingClientRect(); return [(e.clientX - r.left) * 2, (e.clientY - r.top) * 2]; };
-  c.addEventListener("pointerdown", (e) => { size(); down = true; c.setPointerCapture(e.pointerId); [x, y] = at(e); $("#pad-box").classList.add("used"); });
-  c.addEventListener("pointermove", (e) => {
-    if (!down) return;
-    const [nx, ny] = at(e), v = Math.hypot(nx - x, ny - y); if (v < 2) return;
-    w += (Math.max(2.4, 7.5 - v * 0.13) - w) * 0.3;
-    g.strokeStyle = "#a4502a"; g.lineCap = "round"; g.lineWidth = w; g.beginPath(); g.moveTo(x, y); g.lineTo(nx, ny); g.stroke();
-    g.strokeStyle = "#f0bd6a"; g.lineWidth = w * 0.35; g.stroke();
-    if (Math.random() < 0.35) { const left = $("#cat-layer").getBoundingClientRect().left; sparks(e.clientX - left, e.clientY, 1, 1.2); }
-    x = nx; y = ny;
-  });
-  for (const n of ["pointerup", "pointercancel"]) c.addEventListener(n, () => { down = false; });
-  $("#pad-clear").addEventListener("click", () => { g.clearRect(0, 0, c.width, c.height); $("#pad-box").classList.remove("used"); });
-}
-
 /** Письмо складывается в конверт, ложится печать, и бабочки с обложки уносят его к луне. */
 async function seal() {
   const card = $("#letter-card"), mail = $("#mail"), env = $("#mail .env"), slip = $("#mail .slip"), wax = $("#mail .wax"), flock = $$("#mail .fly");
@@ -50,7 +31,6 @@ async function seal() {
   const reset = () => { moving.forEach((a) => a.cancel()); mail.hidden = true; sit(false); };
   try {
   slip.replaceChildren(); const b = document.createElement("b"); b.textContent = nameBox().value.trim(); slip.append(b);
-  if ($("#pad-box").classList.contains("used")) { const i = new Image(); i.src = $<HTMLCanvasElement>("#pad").toDataURL(); i.alt = ""; slip.append(i); }
   if (view.still) { done(); return; }
   for (const e of [wax, ...flock]) e.style.opacity = "0";
   sit(true); card.scrollIntoView({ block: "center", behavior: "smooth" }); await wait(350);
@@ -73,7 +53,7 @@ async function seal() {
   if (attend === "yes") for (let i = 0; i < 3; i++) { burst(view.w * (0.2 + i * 0.3), view.h * (0.3 + (i % 2) * 0.12), 30, 8); await wait(230); }
 }
 export function mount(guest: string) {
-  signature(); nameBox().value = guest;
+  nameBox().value = guest;
   $$("[data-pick]").forEach((b) => b.addEventListener("click", () => { attend = b.dataset.pick as "yes" | "no"; paint(); }));
   $("#less").addEventListener("click", () => { people = Math.max(1, people - 1); paint(); });
   $("#more").addEventListener("click", () => { people = Math.min(20, people + 1); paint(); });

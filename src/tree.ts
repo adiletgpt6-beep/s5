@@ -1,5 +1,5 @@
 import { $, $$, clamp, land, mix, onMeasure, onTick, rng, span, track, view } from "./engine";
-import { burst, sparks } from "./leaves";
+import { burst, firework, sparks } from "./leaves";
 import type { Level } from "./quality";
 
 // Дерево любви: ветви растут под пальцем, ветер приносит листья, и крона складывается в сердце.
@@ -7,7 +7,7 @@ type Branch = { x0: number; y0: number; cx: number; cy: number; x1: number; y1: 
 type Leaf = { x: number; y: number; s: number; a: number; k: number; at: number; dx: number; dy: number; spin: number; back: boolean };
 const sheet = new Image(); sheet.src = "/media/leaves.webp";
 let canvas: HTMLCanvasElement, ctx: CanvasRenderingContext2D, dpr = 1, amount = 620, W = 390, H = 500, R = 160, CX = 195, CY = 200, GY = 480;
-let branches: Branch[] = [], leaves: Leaf[] = [], done = false, shown = -1, slow = 0;
+let branches: Branch[] = [], leaves: Leaf[] = [], tips: [number, number][] = [], done = false, shown = -1, slow = 0, now = -1, want = 0;
 
 /** Сердце единичного размера: x — вправо, y — вверх. */
 export const inHeart = (x: number, y: number) => { const q = x * x + y * y - 1; return q * q * q - x * x * y * y * y <= 0; };
@@ -58,13 +58,15 @@ function ground() {
 }
 function draw(p: number) {
   ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, W, H);
-  ctx.lineCap = "round";
+  ctx.lineCap = "round"; tips = [];
   for (const b of branches) {
     const t = clamp((p - b.at) / b.len); if (!t) continue;
     // Часть квадратичной кривой до точки t.
     const qx = mix(b.x0, b.cx, t), qy = mix(b.y0, b.cy, t), ex = mix(qx, mix(b.cx, b.x1, t), t), ey = mix(qy, mix(b.cy, b.y1, t), t);
     const w = Math.max(0.8, b.w * (0.35 + 0.65 * clamp((p - b.at) / 0.4)));
     ctx.strokeStyle = "#3a1712"; ctx.lineWidth = w; ctx.beginPath(); ctx.moveTo(b.x0, b.y0); ctx.quadraticCurveTo(qx, qy, ex, ey); ctx.stroke();
+    // По растущей ветке бежит золотой свет.
+    if (t < 1) { ctx.globalCompositeOperation = "lighter"; ctx.strokeStyle = `rgba(255,190,90,${(0.85 * (1 - t)).toFixed(3)})`; ctx.lineWidth = w * 0.7 + 1.5; ctx.beginPath(); ctx.moveTo(b.x0, b.y0); ctx.quadraticCurveTo(qx, qy, ex, ey); ctx.stroke(); ctx.globalCompositeOperation = "source-over"; tips.push([ex, ey]); }
     if (w > 3) { ctx.strokeStyle = "#a8583566"; ctx.lineWidth = w * 0.28; ctx.beginPath(); ctx.moveTo(b.x0 + w * 0.24, b.y0); ctx.quadraticCurveTo(qx + w * 0.24, qy, ex + w * 0.2, ey); ctx.stroke(); }
   }
   if (!sheet.complete || !sheet.naturalWidth) { shown = -1; return; }
@@ -99,10 +101,21 @@ export function mount(level: Level) {
     slow = 0; dpr = Math.max(1, dpr * 0.7); amount = Math.max(230, Math.round(amount * 0.7));
     canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr); build(); shown = -1;
   });
+  const beat = () => { for (const e of [canvas, names]) e.animate([{ scale: 1 }, { scale: 1.07 }, { scale: 0.99 }, { scale: 1.05 }, { scale: 1 }], { duration: 1100, easing: "ease-in-out" }); };
+  // Крона догоняет прокрутку мягко, а с кончиков веток сыплются искры.
+  onTick((_, dt) => {
+    if (view.still || now < 0) return;
+    const gap = want - now; now = Math.abs(gap) < 0.0006 || Math.abs(gap) > 0.8 ? want : now + gap * (1 - Math.exp(-0.11 * dt));
+    if (Math.abs(now - shown) > 0.0004) {
+      const grown = now > shown; shown = now; draw(now);
+      if (grown && tips.length && now < 0.7) { const [x, y] = tips[Math.floor(Math.random() * tips.length)]; sparks(x, canvas.getBoundingClientRect().top + y, amount > 300 ? 2 : 1, 2.4); }
+    }
+  });
+  canvas.style.transformOrigin = "50% 62%";
   track("#tree", (u, end) => {
-    const p = view.still ? 1 : clamp((u - 0.1) / (end - 1.95)), glow = span(p, 0.86, 1), here = view.still ? 1 : span(u, -0.05, 0.35) * (1 - span(u, end - 1.35, end - 1));
+    const p = view.still ? 1 : clamp((u - 0.1) / (end - 1.95)), glow = span(p, 0.74, 0.88), here = view.still ? 1 : span(u, -0.05, 0.35) * (1 - span(u, end - 1.35, end - 1));
     stage.style.setProperty("--in", String(here));
-    if (Math.abs(p - shown) > 0.0004) { shown = p; draw(p); }
+    want = clamp(p / 0.8); if (now < 0) now = want; if (view.still && shown !== 1) { shown = 1; draw(1); }
     names.style.opacity = String(glow * here); names.style.transform = `translate(-50%,-50%) scale(${0.6 + 0.4 * land(glow)})`;
     halo.style.opacity = String(glow * here);
     title.style.opacity = view.still ? "" : String(here * (1 - span(p, 0.52, 0.64)));
@@ -114,7 +127,8 @@ export function mount(level: Level) {
       c.style.transform = `translate3d(${(q * side * 115 - go * go * side * 120).toFixed(2)}%,${(q * 30).toFixed(1)}%,0) rotate(${(q * side * 26 - go * side * 18 + side * -1.2).toFixed(2)}deg)`;
       c.style.visibility = come && go < 1 ? "visible" : "hidden";
     });
-    if (glow > 0.9 && !done) { done = true; const r = canvas.getBoundingClientRect(); burst(CX, r.top + CY, 46, 7); sparks(CX, r.top + CY, 60, 6); }
+    if (glow > 0.9 && !done) { done = true; const r = canvas.getBoundingClientRect(); burst(CX, r.top + CY, 46, 7); firework(CX, r.top + CY); firework(CX - R * 0.7, r.top + CY - R * 0.5); firework(CX + R * 0.7, r.top + CY - R * 0.5); if (!view.still) beat(); }
     if (glow < 0.2) done = false;
+    halo.classList.toggle("beat", glow > 0.9);
   });
 }

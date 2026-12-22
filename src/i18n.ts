@@ -3,7 +3,7 @@ import { LANGS, wedding, type Lang } from "./config";
 // Порядок значений: ky, ru, kk, uz, tr, en.
 const table = {
   title: ["Үйлөнүү тоюна чакыруу", "Приглашение на свадьбу", "Үйлену тойына шақыру", "To‘yga taklifnoma", "Düğün davetiyesi", "Wedding invitation"],
-  cover: ["Сизге кат келди", "Вам письмо", "Сізге хат келді", "Sizga maktub keldi", "Size bir mektup var", "A letter for you"],
+  coverLine: ["Үйлөнүү тоюбузга чакырабыз!", "Приглашаем вас на нашу свадьбу!", "Үйлену тойымызға шақырамыз!", "Nikoh to‘yimizga taklif qilamiz!", "Düğünümüze davet ediyoruz!", "You’re invited to our wedding!"],
   tap: ["Мөөрдү басыңыз", "Нажмите на печать", "Мөрді басыңыз", "Muhrni bosing", "Mühre dokunun", "Tap the seal"],
   skip: ["Өткөрүп жиберүү", "Пропустить", "Өткізіп жіберу", "O‘tkazib yuborish", "Atla", "Skip"],
   music: ["Музыка", "Музыка", "Әуен", "Musiqa", "Müzik", "Music"],
@@ -48,8 +48,6 @@ const table = {
   count: ["Коноктордун саны", "Количество гостей", "Қонақтар саны", "Mehmonlar soni", "Kişi sayısı", "Number of guests"],
   wish: ["Каалооңуз (милдеттүү эмес)", "Пожелание (необязательно)", "Тілегіңіз (міндетті емес)", "Tilagingiz (ixtiyoriy)", "Dileğiniz (isteğe bağlı)", "Your wishes (optional)"],
   reason: ["Себеби (милдеттүү эмес)", "Причина (необязательно)", "Себебі (міндетті емес)", "Sababi (ixtiyoriy)", "Nedeni (isteğe bağlı)", "Reason (optional)"],
-  sign: ["Катка манжаңыз менен кол коюңуз", "Распишитесь пальцем на письме", "Хатқа саусағыңызбен қол қойыңыз", "Maktubga barmog‘ingiz bilan imzo qo‘ying", "Mektubu parmağınızla imzalayın", "Sign the letter with your finger"],
-  clear: ["Өчүрүү", "Стереть", "Өшіру", "O‘chirish", "Sil", "Clear"],
   send: ["Мөөр басып жөнөтүү", "Запечатать и отправить", "Мөр басып жіберу", "Muhrlab yuborish", "Mühürle ve gönder", "Seal and send"],
   needName: ["Атыңызды жазыңыз — жооп кимден экени билинсин.", "Впишите своё имя, чтобы было понятно, от кого ответ.", "Атыңызды жазыңыз — жауап кімнен екені белгілі болсын.", "Ismingizni yozing — javob kimdan ekani bilinsin.", "Yanıtın kimden geldiğini bilmemiz için adınızı yazın.", "Please enter your name so we know who is replying."],
   failed: ["Жооп сакталган жок. Кайра аракет кылыңыз.", "Ответ не сохранился. Попробуйте ещё раз.", "Жауап сақталмады. Қайта көріңіз.", "Javob saqlanmadi. Qayta urinib ko‘ring.", "Yanıt kaydedilemedi. Tekrar deneyin.", "We couldn’t save your reply. Please try again."],
@@ -61,7 +59,7 @@ const table = {
   edit: ["Жоопту өзгөртүү", "Изменить ответ", "Жауапты өзгерту", "Javobni o‘zgartirish", "Yanıtı değiştir", "Change reply"],
   love: ["Сүйүү менен", "С любовью", "Сүйіспеншілікпен", "Sevgi bilan", "Sevgiyle", "With love"],
   quality: ["Сапат", "Качество", "Сапа", "Sifat", "Kalite", "Quality"],
-  levels: ["Жогорку|Орточо|Жеңил", "Высокое|Среднее|Лёгкое", "Жоғары|Орта|Жеңіл", "Yuqori|O‘rta|Yengil", "Yüksek|Orta|Düşük", "High|Medium|Light"],
+  levels: ["Начар|Орточо|Жакшы", "Слабое|Среднее|Хорошее", "Нашар|Орташа|Жақсы", "Past|O‘rta|Yaxshi", "Düşük|Orta|İyi", "Low|Medium|Good"],
 } satisfies Record<string, [string, string, string, string, string, string]>;
 
 export type Key = keyof typeof table;

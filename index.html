@@ -29,7 +29,9 @@
 
     <section id="letter"><div class="stage"><article class="paper"><div class="sheet-in"><h2 data-greet></h2><p id="invite"></p><p class="sig" data-names></p></div></article></div></section>
 
-    <section id="meet"><div class="stage"><p class="say" data-t="guide"></p></div></section>
+    <section id="meet"><div class="stage"><div class="paws" aria-hidden="true"></div><p class="say" data-t="guide"></p></div></section>
+
+    <section id="plan"><div class="stage"><div class="roll"><i class="twig"></i><div class="sheet"><div class="inner"><h2 data-t="plan"></h2><ol></ol></div></div><i class="twig"></i></div></div></section>
 
     <section id="wreath"><div class="stage"><div class="hang"><div class="swing">
       <i class="ribbon"></i><i class="ribbon"></i>
@@ -38,8 +40,6 @@
           <div class="hms"><span><b data-n="1">00</b><small data-unit="1"></small></span><span><b data-n="2">00</b><small data-unit="2"></small></span><span><b data-n="3">00</b><small data-unit="3"></small></span></div></div></div>
       <div class="tag"><i></i><a target="_blank" rel="noopener"><b data-date></b><span data-t="save"></span></a></div>
     </div></div></div></section>
-
-    <section id="plan"><div class="stage"><div class="roll"><i class="twig"></i><div class="sheet"><div class="inner"><h2 data-t="plan"></h2><ol></ol></div></div><i class="twig"></i></div></div></section>
 
     <section id="road"><div class="stage">
       <h2 class="head" data-t="way"></h2>
@@ -63,7 +63,6 @@
           <div class="picks" role="radiogroup" data-aria="rsvp"><button type="button" role="radio" data-pick="yes"><i>♥</i><span data-t="yes"></span></button><button type="button" role="radio" data-pick="no"><i>♥</i><span data-t="no"></span></button></div>
           <div id="people"><span data-t="count"></span><div><button type="button" id="less" aria-label="−1">−</button><output>1</output><button type="button" id="more" aria-label="+1">+</button></div></div>
           <label class="field" id="note-field"><span id="note-label"></span><textarea id="note" rows="2" maxlength="500"></textarea></label>
-          <div id="pad-box"><span data-t="sign"></span><canvas id="pad"></canvas><button type="button" id="pad-clear" data-t="clear"></button></div>
           <button class="btn" id="send" data-t="send"></button>
           <p id="problem" role="alert"></p>
         </form>
@@ -82,16 +81,15 @@
 <div id="cover" class="col">
   <div class="art"><img src="/media/cover.webp" alt="" fetchpriority="high" /><video muted playsinline preload="none" disablepictureinpicture></video></div>
   <div class="shade"></div>
+  <div class="magic" aria-hidden="true"><i class="rays"></i><i class="wave"></i><i class="wave"></i><i class="wave"></i><i class="flash"></i></div>
   <div class="flyers" aria-hidden="true"><i class="fly a"><i></i><i></i></i><i class="fly b"><i></i><i></i></i><i class="fly c"><i></i><i></i></i></div>
-  <div class="address"><p class="kicker" data-t="cover"></p><p class="to" data-greet></p></div>
-  <button id="seal" data-aria="tap"><i class="ring"></i><i class="ring"></i><i class="glint"></i></button>
-  <div class="below"><p class="tap" data-t="tap"></p><p class="names" data-names></p><p class="kicker" data-t="title"></p></div>
-  <div id="quality" role="radiogroup" data-aria="quality" hidden><button type="button" role="radio"></button><button type="button" role="radio"></button><button type="button" role="radio"></button></div>
+  <div class="address"><p class="names" data-names></p><p class="to" data-greet></p><p class="line" data-t="coverLine"></p></div>
+  <button id="seal" data-aria="tap"><i class="glint"></i><i class="press"></i><svg class="hand" viewBox="0 12 132 64" aria-hidden="true"><defs><linearGradient id="hand-paper" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fffdf6"/><stop offset="1" stop-color="#f8d9c6"/></linearGradient></defs><g fill="url(#hand-paper)" stroke="#7a2f2c" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"><path d="M104 32C96 26 86 25 76 28H14C6 28 6 40 14 40H58C54 44 54 50 59 52C54 55 55 61 61 62C57 65 59 71 65 71H84C94 71 100 69 104 66Z"/><path d="M59 52H76M61 62H78M58 40H74" fill="none" stroke-width="1.6" opacity=".6"/><path d="M78 28C80 18 92 14 99 20C102 23 100 28 96 29"/></g><path d="M104 30h14a4 4 0 0 1 4 4v34a4 4 0 0 1-4 4h-14z" fill="#b3261e" stroke="#ffd99a" stroke-width="2.2" stroke-linejoin="round"/><path d="M112 34v34" stroke="#ffd99a" stroke-width="1.6" stroke-dasharray="2.5 3.5" stroke-linecap="round"/></svg></button>
   <button id="skip" data-t="skip"></button>
 </div>
 <canvas id="leaves" class="col" aria-hidden="true"></canvas>
 <header class="col"><button id="lang" data-aria="language" aria-haspopup="menu" aria-expanded="false"><span id="lang-now">KY</span></button><div id="langs" role="menu" inert></div>
-  <button id="sound" data-aria="music" aria-pressed="false"><i></i><i></i><i></i><i></i></button></header>
+  <button id="quality-now" aria-haspopup="true" aria-expanded="false" hidden></button><button id="sound" data-aria="music" aria-pressed="false"><i></i><i></i><i></i><i></i></button><div id="quality" role="radiogroup" data-aria="quality" inert><button type="button" role="radio" data-level="light"></button><button type="button" role="radio" data-level="medium"></button><button type="button" role="radio" data-level="high"></button></div></header>
 <script type="module" src="/src/main.ts"></script>
 </body>
 </html>

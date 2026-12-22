@@ -2,7 +2,7 @@ import { clamp, onTick, view } from "./engine";
 import type { Level } from "./quality";
 
 // Один холст на весь сайт: листопад, вихри-переходы, светлячки и праздничные листья.
-type Bit = { x: number; y: number; vx: number; vy: number; s: number; a: number; va: number; f: number; vf: number; k: number; life: number; fade: number; petal: number; glow: boolean; delay: number };
+type Bit = { x: number; y: number; vx: number; vy: number; s: number; a: number; va: number; f: number; vf: number; k: number; life: number; fade: number; petal: number; glow: boolean; delay: number; grow: number };
 const sheet = new Image(); sheet.src = "/media/leaves.webp";
 let ctx: CanvasRenderingContext2D, canvas: HTMLCanvasElement, dpr = 1, limit = 26;
 let bits: Bit[] = [], bursts: Bit[] = [], mood = 0, on = false, slow = 0, blank = true;
@@ -23,7 +23,7 @@ const spark = document.createElement("canvas"); spark.width = spark.height = 48;
   q.addColorStop(0, "#fffbe0"); q.addColorStop(0.2, "#ffd46b"); q.addColorStop(0.5, "#ffb03a55"); q.addColorStop(1, "#ffb03a00");
   g.fillStyle = q; g.fillRect(0, 0, 48, 48);
 }
-const make = (o: Partial<Bit>): Bit => ({ x: 0, y: 0, vx: 0, vy: 1, s: 20, a: r(0, 6), va: r(-0.03, 0.03), f: r(0, 6), vf: r(0.02, 0.07), k: Math.floor(r(0, 6)), life: 1, fade: 0, petal: 0, glow: false, delay: 0, ...o });
+const make = (o: Partial<Bit>): Bit => ({ x: 0, y: 0, vx: 0, vy: 1, s: 20, a: r(0, 6), va: r(-0.03, 0.03), f: r(0, 6), vf: r(0.02, 0.07), k: Math.floor(r(0, 6)), life: 1, fade: 0, petal: 0, glow: false, delay: 0, grow: 0, ...o });
 const ambient = (top: boolean) => { const near = Math.random() ** 2; return make({ x: r(-0.1, 1.1) * view.w, y: top ? r(-120, -20) : r(0, view.big), vx: r(-0.5, 0.15) * (1 + near), vy: 0.5 + near * 1.3, s: 9 + near * 24 }); };
 
 /** 0 — днём падают листья, 1 — ночью остаются светлячки. */
@@ -42,6 +42,26 @@ export function storm(petals: boolean, power = 1) {
 export function burst(x: number, y: number, n: number, power = 7) {
   if (view.still) return;
   for (let i = 0; i < n; i++) { const a = r(0, 6.283), v = r(0.2, 1) * power; bursts.push(make({ x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v - power * 0.55, s: r(9, 24), fade: r(0.006, 0.012), va: r(-0.12, 0.12) })); }
+}
+/** Ветер срывает листья с точки: ими рассыпается письмо. */
+export function gust(x: number, y: number, n: number) {
+  if (view.still) return;
+  for (let i = 0; i < n; i++) bursts.push(make({ x, y, vx: r(1.2, 6), vy: r(-5.5, -0.5), s: r(8, 20), fade: r(0.009, 0.017), va: r(-0.14, 0.14), vf: r(0.05, 0.14) }));
+}
+/** Салют: золотой шар искр и кленовые листья. */
+export function firework(x: number, y: number) {
+  const n = limit < 12 ? 22 : limit < 20 ? 44 : 70; if (view.still) return;
+  for (let i = 0; i < n; i++) { const a = (i / n) * 6.283 + r(-0.05, 0.05), v = i % 3 ? r(5.4, 6.6) : r(2, 4); bursts.push(make({ x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, s: r(8, 19), fade: r(0.009, 0.018), glow: true })); }
+  burst(x, y, Math.round(n / 5), 5);
+}
+/** Фонтан из конверта: лепестки и листья летят на зрителя и растут, приближаясь. */
+export function fountain(x: number, y: number, power = 1) {
+  if (view.still) return;
+  const n = Math.round((limit < 12 ? 16 : limit < 20 ? 34 : 60) * power), w = view.w;
+  for (let i = 0; i < n; i++) {
+    const a = r(-2.75, -0.4), v = r(0.006, 0.02) * w;
+    bursts.push(make({ x: x + r(-0.12, 0.12) * w, y, vx: Math.cos(a) * v * 1.1, vy: Math.sin(a) * v * 1.25, s: w * r(0.014, 0.034), grow: r(0.014, 0.032), va: r(-0.08, 0.08), vf: r(0.04, 0.11), petal: 1, delay: i * 0.9 }));
+  }
 }
 export function sparks(x: number, y: number, n: number, power = 3) {
   if (view.still) return;
@@ -71,7 +91,7 @@ export function mount(el: HTMLCanvasElement) {
     bursts = bursts.filter((b) => b.life > 0 && b.x > -0.4 * view.w && b.y < view.big + 160);
     for (const b of bursts) {
       if (b.delay > 0) { b.delay -= dt; blank = false; continue; }
-      b.x += b.vx * dt; b.y += b.vy * dt; b.life -= b.fade * dt;
+      b.x += b.vx * dt; b.y += b.vy * dt; b.life -= b.fade * dt; if (b.grow) { b.s *= 1 + b.grow * dt; if (b.s > view.w * 0.3) b.life -= 0.05 * dt; }
       if (b.fade) { b.vx *= 0.975 ** dt; b.vy = b.glow ? b.vy * 0.97 ** dt : Math.min(2.6, b.vy + 0.1 * dt); }
       draw(b, dt, now, 1);
     }
