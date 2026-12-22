@@ -134,7 +134,7 @@ function reveal() {
 
 document.documentElement.classList.add("locked"); if (calm()) document.documentElement.classList.add("calm");
 history.scrollRestoration = "manual";
-view.w = Math.min(innerWidth, 480); view.big = innerHeight; view.h = innerHeight;
+measure();
 leaves.mount($<HTMLCanvasElement>("#leaves"));
 rsvp.mount(guest.name); menu(); speak(); cover(); admin.track("view");
 { // До открытия движок ещё не запущен, а вихрь листьев уже нужен.

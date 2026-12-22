@@ -59,7 +59,7 @@
         <h2 data-t="rsvp"></h2>
         <form id="form" novalidate>
           <p id="lead"></p>
-          <label class="field"><span data-t="name"></span><input id="guest-name" maxlength="120" autocomplete="name" required /></label>
+          <label class="field"><span data-t="name"></span><input id="guest-name" maxlength="120" autocomplete="name" required /><small id="need-name" role="alert" data-t="needName" hidden></small></label>
           <div class="picks" role="radiogroup" data-aria="rsvp"><button type="button" role="radio" data-pick="yes"><i>♥</i><span data-t="yes"></span></button><button type="button" role="radio" data-pick="no"><i>♥</i><span data-t="no"></span></button></div>
           <div id="people"><span data-t="count"></span><div><button type="button" id="less" aria-label="−1">−</button><output>1</output><button type="button" id="more" aria-label="+1">+</button></div></div>
           <label class="field" id="note-field"><span id="note-label"></span><textarea id="note" rows="2" maxlength="500"></textarea></label>

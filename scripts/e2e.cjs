@@ -31,6 +31,27 @@ const wait = (ms) => new Promise((r) => setTimeout(r, ms));
     await p.click("#send"); for (const [i, ms] of [900, 700, 900, 700, 1200, 1000].entries()) { await wait(ms); if (shots) await p.screenshot({ path: `${shots}/seal${i}.png` }); }
     await p.waitForSelector("#thanks:not([hidden])", { timeout: 15000 }); await p.waitForTimeout(900); if (shots) await p.screenshot({ path: shots + "/thanks.png" }); ok(true, "письмо запечатано и улетело"); await p.click("#edit"); ok(await p.isVisible("#send"), "ответ можно изменить"); ok(!p.errors.length, "анкета без ошибок " + (p.errors[0] || "")); await p.context().close();
   });
+  // Во встроенных браузерах (WhatsApp, Instagram) клавиатура сжимает само окно, а «Назад» её закрывает.
+  jobs.push(async () => {
+    const p = await page("lang=ky"); await enter(p); await go(p, "rsvp", 0.6); await p.click("[data-pick=yes]"); await p.click("#note"); await p.waitForTimeout(500);
+    const top = () => p.evaluate(() => Math.round(document.querySelector("#note").getBoundingClientRect().top)), tall = () => p.evaluate(() => document.documentElement.scrollHeight), h0 = await tall();
+    await p.setViewportSize({ width: 390, height: 480 }); await p.waitForTimeout(700); const mid = await top(), h1 = await tall(); await p.keyboard.type("Кутуктайбыз");
+    ok(mid > -60 && mid < 480 && h1 === h0, `клавиатура открыта: поле на экране (${mid}), высота страницы ${h0} → ${h1}`);
+    await p.evaluate(() => document.activeElement.blur()); await p.setViewportSize({ width: 390, height: 600 }); await p.setViewportSize({ width: 390, height: 844 }); await p.waitForTimeout(900); const end = await top();
+    ok(end > -60 && end < 844, `клавиатура закрыта: анкета на месте (${end})`);
+    const url = p.url(); await p.goBack({ timeout: 3000 }).catch(() => {}); await p.waitForTimeout(900);
+    ok(p.url() === url && await p.evaluate(() => { const r = document.querySelector("#send")?.getBoundingClientRect(); return !!r && r.top > 0 && r.bottom < innerHeight; }), "«Назад» при начатом ответе ведёт к кнопке отправки"); if (p.url() !== url) return p.context().close();
+    ok(await p.inputValue("#note") === "Кутуктайбыз", "текст сохранился"); await p.click("#send"); await p.waitForTimeout(900); ok(await p.evaluate(() => { const r = document.querySelector("#need-name").getBoundingClientRect(); return r.height > 0 && r.top > 0 && r.bottom < innerHeight; }), "без имени: понятная подсказка на экране"); if (shots) await p.screenshot({ path: shots + "/need-name.png" }); await p.fill("#guest-name", "Адис"); await p.click("#send"); await p.waitForSelector("#thanks:not([hidden])", { timeout: 15000 }); ok(!p.errors.length, "ответ отправляется после «Назад» " + (p.errors[0] || "")); await p.context().close();
+  });
+  jobs.push(async () => {
+    const p = await page("lang=ky&guest=Асан"); await enter(p); await go(p, "rsvp", 0.6); await p.click("[data-pick=yes]"); await p.evaluate(() => { Element.prototype.animate = () => { throw new Error("нет анимации"); }; }); await p.click("#send");
+    ok(await p.waitForSelector("#thanks:not([hidden])", { timeout: 8000 }).then(() => true, () => false) && !(await p.textContent("#problem")), "сбой анимации не выдаётся за потерянный ответ"); await p.context().close();
+  });
+  jobs.push(async () => {
+    const p = await page("lang=ky"); await enter(p); await go(p, "plan", 1.6); const at = () => p.evaluate(() => { const s = document.querySelector("#plan"); return -s.getBoundingClientRect().top / s.querySelector(".stage").offsetHeight; }), a = await at();
+    await p.setViewportSize({ width: 390, height: 640 }); await p.waitForTimeout(700); const c = await at(); await p.setViewportSize({ width: 844, height: 390 }); await p.waitForTimeout(700); const d = await at();
+    ok(Math.abs(a - c) < 0.1 && Math.abs(a - d) < 0.1, `другая высота окна и поворот: та же сцена ${a.toFixed(2)} ${c.toFixed(2)} ${d.toFixed(2)}`); await p.context().close();
+  });
   jobs.push(async () => { const p = await page("lang=ru", { calm: true }); await p.click("#seal"); await p.waitForSelector("html.opened", { timeout: 8000 }); await p.waitForTimeout(600); ok((await p.isVisible("#send")) && (await p.isVisible("#map-link")) && (await p.isVisible("#invite")), "уменьшенное движение: данные, карта и форма доступны"); if (shots) await p.screenshot({ path: shots + "/calm.png", fullPage: true }); ok(!p.errors.length, "уменьшенное движение без ошибок " + (p.errors[0] || "")); await p.context().close(); });
   jobs.push(async () => { const p = await page("lang=xx&mode=manual"); ok((await p.getAttribute("html", "lang")) === "ky", "неизвестный язык — кыргызский"); await p.click("#quality button:nth-child(3)"); if (shots) await p.screenshot({ path: shots + "/manual.png" }); await enter(p); ok((await p.getAttribute("html", "data-level")) === "light", "ручной выбор качества"); ok((await p.getAttribute("#map-link", "href")).startsWith("https://"), "ссылка на карту"); await p.context().close(); });
   jobs.push(async () => { const c = await b.newContext({ viewport: { width: 390, height: 844 } }), p = await c.newPage(); await p.goto(base + "/links/"); await p.click("[data-lang=tr]"); await p.fill("#guest", "Ayşe"); const u = new URL(await p.textContent("#url")); ok(u.searchParams.get("lang") === "tr" && u.searchParams.get("guest") === "Ayşe", "/links собирает личную ссылку"); if (shots) await p.screenshot({ path: shots + "/links.png" }); await c.close(); });

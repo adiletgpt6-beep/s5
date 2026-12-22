@@ -68,7 +68,7 @@ function wreath() {
   track("#wreath", (u, end) => {
     if (view.still) return;
     const come = clamp((u + 0.45) / 0.85), go = clamp((u - end + 1.15) / 0.7);
-    hang.style.transform = `translate3d(0,${(-(1 - land(come)) * 105 - go * go * 115).toFixed(2)}vh,0)`;
+    hang.style.transform = `translate3d(0,${((-(1 - land(come)) * 105 - go * go * 115) * view.big / 100).toFixed(1)}px,0)`;
     hang.style.visibility = come && go < 1 ? "visible" : "hidden";
     ring.style.transform = `rotate(${(1 - come) * -50 + u * 5}deg)`;
   });

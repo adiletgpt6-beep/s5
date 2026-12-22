@@ -1,13 +1,13 @@
-import { ADMIN_ENDPOINT, SITE_ID } from "./config";
+import { INVITATION_ADMIN_ENDPOINT, INVITATION_SITE_ID } from "./config/invitation-site";
 
 // Протокол общей админки — тот же, что у S4 (sakinah-invitation/1).
 const uuid = /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
 export type Reply = { attend: "yes" | "no"; people: number; note?: string };
 export type Personal = { name: string; reply: Reply | null };
 
-const id: string = SITE_ID.trim();
+const id: string = INVITATION_SITE_ID.trim();
 export const demo = !/^[a-z0-9][a-z0-9-]*$/i.test(id);
-const url = `${ADMIN_ENDPOINT}?site=${encodeURIComponent(id)}`;
+const url = `${INVITATION_ADMIN_ENDPOINT}?site=${encodeURIComponent(id)}`;
 const params = () => new URLSearchParams(location.search);
 const invitation = () => {
   const v = params().get("invitation");

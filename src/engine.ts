@@ -25,7 +25,36 @@ export const onMeasure = (f: () => void) => void measures.push(f);
 export const passed = (name: string) => { const t = tracks.find((x) => x.el.id === name)!; return (view.y - t.top) / view.h; };
 export const lengthOf = (name: string) => { const t = tracks.find((x) => x.el.id === name)!; return t.size / view.h; };
 
+/**
+ * Высота экрана хранится в пикселях и не реагирует на клавиатуру: иначе во встроенных браузерах
+ * все сцены сжимаются вместе с окном и гостя уносит от анкеты.
+ */
+const root = document.documentElement, typing = () => !!document.activeElement?.matches("input,textarea");
+let fixedW = 0, fixedH = 0, keyboard = false;
+function screen() {
+  const w = innerWidth, set = (k: string, v: string) => v ? root.style.setProperty(k, v) : root.style.removeProperty(k);
+  if (w === fixedW) {
+    if (innerHeight < fixedH * 0.85 && (keyboard || typing())) {
+      if (!keyboard) { keyboard = true; setTimeout(() => { const e = document.activeElement, r = e?.getBoundingClientRect(); if (keyboard && typing() && r && (r.top < 0 || r.bottom > innerHeight)) e!.scrollIntoView({ block: "center" }); }, 250); }
+      return;
+    }
+    keyboard = false;
+    if (innerHeight === fixedH) return;
+  } else keyboard = false;
+  // Поворот или другая высота окна: гость остаётся на том же месте той же сцены.
+  const card = $("#letter-card").getBoundingClientRect(), inCard = card.top < fixedH && card.bottom > 0, y = scrollY;
+  const at = running && !inCard ? [...tracks].reverse().find((t) => t.top <= y + 1) : undefined, u = at ? (y - at.top) / view.h : 0;
+  fixedW = w; fixedH = innerHeight; set("--vh", ""); set("--big", "");
+  const small = $("#probe").clientHeight || innerHeight, big = Math.max($("#probe-big").clientHeight, small);
+  set("--vh", small / 100 + "px"); set("--big", big / 100 + "px");
+  if (!running) return;
+  if (inCard) scrollBy(0, $("#letter-card").getBoundingClientRect().top - card.top);
+  else if (at) scrollTo(0, at.el.getBoundingClientRect().top + scrollY + u * small);
+  view.y = scrollY;
+}
+
 export function measure() {
+  screen();
   const probe = $("#probe");
   view.h = probe.clientHeight || innerHeight;
   view.big = Math.max($("#probe-big").clientHeight, view.h);

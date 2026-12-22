@@ -19,11 +19,3 @@ export const wedding = {
   map: "https://2gis.kg/bishkek/firm/70000001021696566",
   schedule: ["17:00", "17:30", "18:30", "20:00", "21:30"],
 };
-
-/**
- * Подключение к общей клиентской админке Sakinah: ID карточки сайта из кабинета владельца.
- * Пустая строка — демо: ответы гостей никуда не отправляются, и сайт об этом честно пишет.
- * Шестизначный код клиента сюда не вписывать.
- */
-export const SITE_ID = "";
-export const ADMIN_ENDPOINT = "https://priglasitelnuiadmin.vercel.app/api/invitation";
