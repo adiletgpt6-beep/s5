@@ -67,6 +67,11 @@ export function sparks(x: number, y: number, n: number, power = 3) {
   if (view.still) return;
   for (let i = 0; i < n; i++) { const a = r(0, 6.283), v = r(0.1, 1) * power; bursts.push(make({ x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, s: r(6, 16), fade: r(0.014, 0.03), glow: true })); }
 }
+/** За пальцем тянется золотая пыль. */
+export function trail() {
+  let at = 0; if (view.still) return;
+  addEventListener("touchmove", (e) => { const t = e.touches[0]; if (!t || e.timeStamp - at < (limit < 12 ? 90 : 45) || (e.target as Element).closest?.("form,#card")) return; at = e.timeStamp; sparks(t.clientX - canvas.getBoundingClientRect().left, t.clientY, limit < 12 ? 1 : 2, 1.6); }, { passive: true });
+}
 export function setup(level: Level) {
   limit = level === "high" ? 26 : level === "medium" ? 15 : 7;
   dpr = Math.min(devicePixelRatio || 1, level === "high" ? 2 : level === "medium" ? 1.5 : 1);

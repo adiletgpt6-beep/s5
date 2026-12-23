@@ -10,6 +10,9 @@ import { calm, device, isLevel, pick, type Level } from "./quality";
 import { greeting, readGuest } from "./guest";
 import * as admin from "./admin";
 import * as cat from "./cat";
+import * as finale from "./finale";
+import * as heap from "./cover-leaves";
+import * as shop from "./order";
 import * as film from "./film";
 import * as depth from "./depth";
 import * as leaves from "./leaves";
@@ -66,7 +69,7 @@ function speak() {
   $("#lang-now").textContent = lang.toUpperCase();
   $$("#langs button").forEach((b) => b.setAttribute("aria-checked", String(b.dataset.lang === lang)));
   paintQuality();
-  rsvp.speak(lang);
+  rsvp.speak(lang); finale.speak(lang); if (document.querySelector("#shop")) shop.speak(lang);
 }
 function paintQuality() {
   if (!manual) return;
@@ -170,7 +173,7 @@ function open() {
 function reveal() {
   stage = "open"; document.documentElement.classList.remove("locked"); document.documentElement.classList.add("opened"); scrollTo(0, 0);
   $("#app").inert = false;
-  tree.mount(level); scenes.mount(); film.enter(); void depth.mount(level); cat.mount(); leaves.awake(true); measure();
+  tree.mount(level); scenes.mount(); film.enter(); void depth.mount(level); cat.mount(); heap.mount(level); finale.mount(level, (l) => guest.greets[l] ?? guest.name); leaves.trail(); leaves.awake(true); measure();
   $("#hero").classList.add("in"); $("#hero h1").focus({ preventScroll: true });
 }
 
@@ -178,7 +181,7 @@ document.documentElement.classList.add("locked"); if (calm()) document.documentE
 history.scrollRestoration = "manual";
 measure();
 leaves.mount($<HTMLCanvasElement>("#leaves"));
-rsvp.mount(guest.name); menu(); speak(); cover(); admin.track("view");
+rsvp.mount(guest.name); shop.mount(); menu(); speak(); cover(); admin.track("view");
 { // До открытия движок ещё не запущен, а вихрь листьев уже нужен.
   const b = $("#sound"); music.bind((on) => b.setAttribute("aria-pressed", String(on))); b.addEventListener("click", music.toggle);
 }

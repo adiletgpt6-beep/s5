@@ -43,7 +43,7 @@
       <i class="ribbon"></i><i class="ribbon"></i>
       <div class="round"><img class="ring" data-src="/media/wreath.webp" alt="" />
         <div class="time"><h2 data-t="left"></h2><strong data-n="0">0</strong><small data-unit="0"></small>
-          <div class="hms"><span><b data-n="1">00</b><small data-unit="1"></small></span><span><b data-n="2">00</b><small data-unit="2"></small></span><span><b data-n="3">00</b><small data-unit="3"></small></span></div></div></div>
+          <div class="hms"><span><b data-n="1">00</b><small data-unit="1"></small></span><span><b data-n="2">00</b><small data-unit="2"></small></span><span><b data-n="3">00</b><small data-unit="3"></small></span></div></div><canvas class="heap" aria-hidden="true"></canvas><p class="wipe" data-t="wipe"></p></div>
       <div class="tag"><i></i><a target="_blank" rel="noopener"><b data-date></b><span data-t="save"></span></a></div>
     </div></div></div></section>
 
@@ -77,7 +77,8 @@
       </article>
     </section>
 
-    <section id="finale"><div class="stage"><footer class="bye"><p data-t="love"></p><strong data-names></strong><span data-short></span></footer></div></section>
+    <section id="finale"><div class="stage">
+      <div id="ball"><canvas></canvas><div class="panel"><p class="hint" data-t="shake"></p><button type="button" class="btn" id="keep" data-t="keep"></button></div></div><footer class="bye"><p data-t="love"></p><strong data-names></strong><span data-short></span></footer></div></section>
   </main>
   <div id="cat-layer" class="layer"><i id="cat-shadow"></i><div id="cat"><canvas width="290" height="441" aria-hidden="true"></canvas><button type="button" aria-label="Мяу"></button></div></div>
   <div id="mail" hidden aria-hidden="true"><i class="slip"></i><img class="env" src="/media/envelope.webp" alt="" loading="lazy" /><img class="wax" src="/media/seal.webp" alt="" loading="lazy" /><i class="fly f1"><i></i><i></i></i><i class="fly f2"><i></i><i></i></i><i class="fly f3"><i></i><i></i></i><i class="fly f4"><i></i><i></i></i></div>
@@ -94,6 +95,8 @@
   <button id="skip" data-t="skip"></button>
 </div>
 <canvas id="leaves" class="col" aria-hidden="true"></canvas>
+<nav id="shop" class="col" aria-label="Sakinah" hidden><a><svg viewBox="0 0 24 24" width="15" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-t="templates"></span></a><a class="buy" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="18" aria-hidden="true"><path fill="#25d366" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.8 14.2c-.2.7-1.4 1.3-2 1.4-.5.1-1.2.1-1.9-.1a17 17 0 0 1-1.8-.7 13.6 13.6 0 0 1-5.2-4.6c-.4-.5-1.2-1.6-1.2-3s.8-2.2 1-2.5c.3-.3.6-.4.8-.4h.6c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .6l-.3.5-.4.5c-.2.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.4 2.4 1.5.3.2.5.1.7-.1l.9-1.1c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.5.3.1.2.1.8-.1 1.5Z"/></svg><span data-t="order"></span></a></nav>
+<div id="card" role="dialog" aria-modal="true" data-aria="keep" hidden><img alt="" /><div><button type="button" class="btn share" data-t="share"></button><a class="btn save" data-t="download"></a></div><button type="button" class="close" data-aria="close">×</button></div>
 <header class="col"><button id="lang" data-aria="language" aria-haspopup="menu" aria-expanded="false"><span id="lang-now">KY</span></button><div id="langs" role="menu" inert></div>
   <button id="quality-now" aria-haspopup="true" aria-expanded="false" hidden></button><button id="sound" data-aria="music" aria-pressed="false"><i></i><i></i><i></i><i></i></button><div id="quality" role="radiogroup" data-aria="quality" inert><button type="button" role="radio" data-level="light"></button><button type="button" role="radio" data-level="medium"></button><button type="button" role="radio" data-level="high"></button></div></header>
 <script type="module" src="/src/main.ts"></script>

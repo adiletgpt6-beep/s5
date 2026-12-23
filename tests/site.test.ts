@@ -3,6 +3,7 @@ import { LANGS, wedding } from "../src/config";
 import { deadline, keys, t, tale } from "../src/i18n";
 import { greeting, inviteUrl, parseGuest, readGuest } from "../src/guest";
 import { pick } from "../src/quality";
+import { isTemplateDemo } from "../src/demo";
 
 describe("языки", () => {
   it("все строки и история есть на шести языках", () => {
@@ -32,5 +33,13 @@ describe("качество", () => {
     expect(pick({ memory: 8, cores: 8, measured: 30 })).toBe("high"); expect(pick({ memory: 2, cores: 8, measured: 30 })).toBe("light");
     expect(pick({ memory: 8, cores: 8, net: "3g" })).toBe("medium"); expect(pick({ measured: 0.5 })).toBe("light"); expect(pick({})).toBe("high");
     expect(pick({ cores: 4 })).toBe("high"); expect(pick({ memory: 8, cores: 4 })).toBe("medium"); expect(pick({ cores: 2 })).toBe("light");
+  });
+});
+
+describe("кнопка «Заказать»", () => {
+  it("видна только на самом шаблоне", () => {
+    expect(isTemplateDemo("https://sakinah-s5.vercel.app", "s5")).toBe(true);
+    expect(isTemplateDemo("https://client.vercel.app", "s5")).toBe(false);
+    expect(isTemplateDemo("https://sakinah-s5.vercel.app", "client")).toBe(false);
   });
 });

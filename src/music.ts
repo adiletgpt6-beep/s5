@@ -34,6 +34,12 @@ function chime() {
     }
   });
 }
+/** Короткий перелив шара; молчит, если гость выключил музыку. */
+export function ring() {
+  if (!ctx || !on) return;
+  const out = ctx.createGain(), root = [523.3, 587.3, 659.3, 784][Math.floor(Math.random() * 4)]; out.gain.value = 0.11; out.connect(ctx.destination);
+  [1, 1.25, 1.5, 2, 2.5, 3].forEach((k, i) => { const at = ctx!.currentTime + 0.02 + i * 0.07, o = ctx!.createOscillator(), g = ctx!.createGain(); o.frequency.value = root * k; g.gain.setValueAtTime(0, at); g.gain.linearRampToValueAtTime(0.6, at + 0.008); g.gain.exponentialRampToValueAtTime(0.0008, at + 1.5); o.connect(g).connect(out); o.start(at); o.stop(at + 1.6); });
+}
 export const begin = () => { if (wanted) { set(true); chime(); } };
 export const toggle = () => { wanted = !on; set(!on); };
 document.addEventListener("visibilitychange", () => {

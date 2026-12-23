@@ -51,7 +51,7 @@ function walk(dt: number) {
 function where(): { shot: number; t: number; show: number } {
   const hero = passed("hero"), letter = passed("letter"), meet = passed("meet"), fin = passed("finale");
   const mEnd = lengthOf("meet");
-  if (fin > -1.02) return { shot: 3, t: clamp((fin + 0.9) / (lengthOf("finale") - 0.1)), show: span(fin, -1, -0.45) };
+  if (fin > -1.02) return { shot: 3, t: clamp((fin + 0.9) / (Math.min(1.7, lengthOf("finale")) - 0.1)), show: span(fin, -1, -0.45) };
   if (meet > -0.42) return { shot: 2, t: clamp((meet + 0.42) / (mEnd - 0.35)), show: 1 - span(meet, mEnd - 0.75, mEnd - 0.4) };
   if (letter > -0.42) return { shot: 1, t: clamp((letter + 0.42) / lengthOf("letter")), show: 1 };
   return { shot: 0, t: clamp(hero / (lengthOf("hero") - 0.5)), show: 1 };
