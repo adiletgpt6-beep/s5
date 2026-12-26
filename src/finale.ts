@@ -9,7 +9,7 @@ import type { Level } from "./quality";
 
 // Финал: последний кадр ролика отъезжает назад, и вся осень оказывается в стеклянном шаре.
 let globe: Globe | null = null, asked = false, lang: Lang = "ky", guest: (l: Lang) => string = () => "", busy = false;
-const names = () => (latin(lang) ? wedding.latin : wedding.names).join(" & ");
+const names = () => wedding.names[lang].join(" & ");
 const short = () => { const d = local(); return `${String(d.getUTCDate()).padStart(2, "0")} · ${String(d.getUTCMonth() + 1).padStart(2, "0")} · ${d.getUTCFullYear()}`; };
 const words = (): Words => ({ names: names(), date: short(), guest: guest(lang).replace(/[!！]+$/, ""), wait: t(lang, "waiting") });
 export function speak(l: Lang) { lang = l; globe?.say(words()); }

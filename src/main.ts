@@ -44,7 +44,7 @@ $<HTMLAnchorElement>("#map-link").href = wedding.map;
 const letters = (s: string) => { const f = document.createDocumentFragment(); [...s].forEach((c, i) => { const b = document.createElement("b"); b.textContent = c; b.style.setProperty("--i", String(i)); f.append(b); }); return f; };
 
 function speak() {
-  const names = latin(lang) ? wedding.latin : wedding.names, venue = latin(lang) ? wedding.venueLatin : wedding.venue, d = local();
+  const names = wedding.names[lang], venue = latin(lang) ? wedding.venueLatin : wedding.venue, d = local();
   document.documentElement.lang = lang; document.title = `${names.join(" & ")} · ${t(lang, "title")}`;
   $$("[data-t]").forEach((e) => { e.textContent = t(lang, e.dataset.t as Key); });
   { // Слова кошки появляются по буквам, но переносятся целыми словами.

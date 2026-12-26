@@ -8,8 +8,11 @@ export const isLang = (v: unknown): v is Lang => LANGS.includes(v as Lang);
 export const latin = (l: Lang) => l === "uz" || l === "tr" || l === "en";
 
 export const wedding = {
-  names: ["Эмир", "Айжан"],
-  latin: ["Emir", "Aijan"],
+  /** В образце у каждого языка своя пара; у настоящей пары во всех строках одни имена: ky, ru, kk — кириллицей, uz, tr, en — латиницей. */
+  names: {
+    ky: ["Эмир", "Айжан"], ru: ["Илья", "Алиса"], kk: ["Арлан", "Дана"],
+    uz: ["Temur", "Kamola"], tr: ["Baran", "Selin"], en: ["Thomas", "Emma"],
+  } as Record<Lang, [string, string]>,
   /** Местное время мероприятия вместе со смещением часового пояса. */
   date: "2027-10-09T17:00:00+06:00",
   offsetHours: 6,
